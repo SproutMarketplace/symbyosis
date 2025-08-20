@@ -1,59 +1,98 @@
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { FileText, MessageSquare, Search, Upload, ArrowRight } from "lucide-react";
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
+import { CheckCircle, Upload, MessageSquare, BookOpen, Database, FileText, Search, ArrowRight, PencilLine } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import { Badge } from "@/components/ui/badge";
 
 const features = [
   {
-    icon: <Search className="w-8 h-8 text-primary" />,
-    title: "Species Data Search",
-    description: "Access a vast database of scientific articles, genetic info, and habitat data.",
-    href: "/search"
+    icon: <PencilLine className="w-8 h-8 text-primary" />,
+    title: "Collaborative Editor",
+    description: "Real-time document editing with LaTeX, markdown, and citation support",
+    href: "#",
+    details: [
+        "Real-time collaboration",
+        "LaTeX & Markdown support",
+        "Integrated citations"
+    ]
   },
   {
-    icon: <Upload className="w-8 h-8 text-primary" />,
-    title: "Upload & Share",
-    description: "Contribute your own findings, including images, descriptions, and coordinates.",
-    href: "/upload"
+    icon: <Database className="w-8 h-8 text-primary" />,
+    title: "Species Database",
+    description: "Comprehensive database of plants, fungi, and trees with detailed information",
+    href: "/search",
+    details: [
+        "Scientific articles",
+        "Genetic information",
+        "Geographic data"
+    ]
   },
   {
     icon: <MessageSquare className="w-8 h-8 text-primary" />,
     title: "Community Forums",
-    description: "Engage in discussions with fellow researchers and citizen scientists.",
-    href: "/forums"
+    description: "Connect with researchers and enthusiasts in specialized communities",
+    href: "/forums",
+    details: [
+        "Topic-based communities",
+        "Expert moderation",
+        "Knowledge sharing"
+    ]
   },
   {
-    icon: <FileText className="w-8 h-8 text-primary" />,
-    title: "Article Review",
-    description: "Submit research papers for a transparent, community-driven peer review process.",
-    href: "/review"
+    icon: <Upload className="w-8 h-8 text-primary" />,
+    title: "Data Contribution",
+    description: "Upload and share your field observations with the community",
+    href: "/upload",
+    details: [
+        "Image uploads",
+        "GPS integration",
+        "Metadata tagging"
+    ]
+  },
+  {
+    icon: <BookOpen className="w-8 h-8 text-primary" />,
+    title: "Peer Review",
+    description: "Community-driven peer review system for scientific articles",
+    href: "/review",
+    details: [
+        "Open peer review",
+        "Expert feedback",
+        "Quality assurance"
+    ]
+  },
+  {
+    icon: <Search className="w-8 h-8 text-primary" />,
+    title: "Advanced Search",
+    description: "Powerful search engine across all research data and publications",
+    href: "/search",
+    details: [
+        "Full-text search",
+        "Filtered results",
+        "Smart suggestions"
+    ]
   },
 ];
 
 export default function Home() {
   return (
-    <div className="flex flex-col items-center">
-      <section className="w-full py-20 md:py-32 bg-cover bg-center relative" style={{ backgroundImage: "url('https://placehold.co/1600x900.png')" }} data-ai-hint="forest microscope">
-        <div className="absolute inset-0 bg-black/50"></div>
-        <div className="container mx-auto px-4 md:px-6 text-center text-white relative z-10 flex flex-col items-center">
-          <Badge variant="secondary" className="mb-4 bg-white/20 text-white border-none">For Researchers & Citizen Scientists</Badge>
-          <h1 className="text-4xl md:text-6xl font-bold tracking-tight">
-            Collaborative Science<br />Reimagined
+    <div className="flex flex-col items-center bg-background text-foreground">
+      <section className="w-full py-20 md:py-32 bg-muted">
+        <div className="container mx-auto px-4 md:px-6 text-center flex flex-col items-center">
+          <h1 className="text-4xl md:text-6xl font-bold tracking-tight text-foreground">
+            Uniting Researchers and Citizen Scientists
           </h1>
-          <p className="mt-4 max-w-2xl mx-auto text-lg md:text-xl text-primary-foreground/90">
-            Unite researchers and citizen scientists on one platform. Share discoveries, collaborate on papers, and build the future of botanical and mycological research.
+          <p className="mt-4 max-w-3xl mx-auto text-lg md:text-xl text-muted-foreground">
+            A collaborative platform for sharing and discovering data on plants and fungi. Contribute your findings, engage with the community, and access a world of knowledge.
           </p>
           <div className="mt-8 flex flex-wrap justify-center items-center gap-4">
             <Button asChild size="lg" className="bg-primary hover:bg-primary/90 text-primary-foreground">
               <Link href="/upload">
-                Start Collaborating
+                Get Started
                 <ArrowRight className="ml-2 h-4 w-4" />
               </Link>
             </Button>
-            <Button asChild size="lg" variant="outline" className="bg-transparent text-white border-white hover:bg-white hover:text-black">
-              <Link href="#">Learn More</Link>
+            <Button asChild size="lg" variant="outline" className="border-border hover:bg-accent hover:text-accent-foreground">
+              <Link href="#features">Learn More</Link>
             </Button>
           </div>
         </div>
@@ -61,24 +100,33 @@ export default function Home() {
       
       <section id="features" className="w-full py-16 md:py-24">
         <div className="container mx-auto px-4 md:px-6">
-          <div className="text-center">
-            <h2 className="text-3xl font-bold tracking-tight">Platform Features</h2>
-            <p className="mt-2 text-lg text-muted-foreground">
-              Empowering discovery through open collaboration.
+          <div className="text-center max-w-3xl mx-auto">
+            <h2 className="text-3xl md:text-4xl font-bold tracking-tight">Everything You Need for Scientific Collaboration</h2>
+            <p className="mt-4 text-lg text-muted-foreground">
+              From real-time document editing to comprehensive species databases, we've built the complete toolkit for modern research.
             </p>
           </div>
-          <div className="mt-12 grid gap-8 md:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-12 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
             {features.map((feature) => (
-              <Card key={feature.title} className="flex flex-col text-center items-center hover:shadow-lg transition-shadow duration-300">
-                <CardHeader>
-                  {feature.icon}
-                  <CardTitle className="mt-4">{feature.title}</CardTitle>
+              <Card key={feature.title} className="flex flex-col text-left hover:shadow-xl transition-shadow duration-300 rounded-xl border">
+                <CardHeader className="flex-row items-start gap-4 space-y-0">
+                  <div className="bg-primary/10 p-3 rounded-lg">
+                    {feature.icon}
+                  </div>
+                  <div>
+                    <CardTitle>{feature.title}</CardTitle>
+                    <CardDescription className="mt-1">{feature.description}</CardDescription>
+                  </div>
                 </CardHeader>
-                <CardContent className="flex flex-col flex-grow justify-between">
-                  <p className="text-muted-foreground">{feature.description}</p>
-                   <Button asChild variant="link" className="mt-4">
-                      <Link href={feature.href}>Learn More</Link>
-                   </Button>
+                <CardContent className="flex flex-col flex-grow justify-between pt-4">
+                  <ul className="space-y-2 text-muted-foreground">
+                    {feature.details.map((detail) => (
+                        <li key={detail} className="flex items-center gap-2">
+                            <CheckCircle className="h-4 w-4 text-primary" />
+                            <span>{detail}</span>
+                        </li>
+                    ))}
+                  </ul>
                 </CardContent>
               </Card>
             ))}

@@ -10,8 +10,9 @@ import { cn } from '@/lib/utils';
 
 const navLinks = [
   { href: '#features', label: 'Features' },
-  { href: '/forums', label: 'Community' },
-  { href: '/review', label: 'Documentation' },
+  { href: '/forums', label: 'Forums' },
+  { href: '/review', label: 'Peer Review' },
+  { href: '/search', label: 'Search' },
 ];
 
 export function Header() {
@@ -44,10 +45,10 @@ export function Header() {
           <NavLinks />
           <div className="flex items-center gap-2">
             <Button variant="ghost" asChild>
-                <Link href="#">Sign In</Link>
+                <Link href="#">Log in</Link>
             </Button>
             <Button asChild>
-                <Link href="/upload">Get Started</Link>
+                <Link href="/upload">Sign Up</Link>
             </Button>
           </div>
         </div>
@@ -80,10 +81,10 @@ export function Header() {
                 </nav>
                 <div className="flex flex-col space-y-2 pt-4 border-t">
                     <Button variant="ghost" asChild>
-                        <Link href="#">Sign In</Link>
+                        <Link href="#">Log in</Link>
                     </Button>
                     <Button asChild>
-                        <Link href="/upload">Get Started</Link>
+                        <Link href="/upload">Sign Up</Link>
                     </Button>
                 </div>
               </div>
