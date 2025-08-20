@@ -1,8 +1,9 @@
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { FileText, MessageSquare, Search, Upload } from "lucide-react";
+import { FileText, MessageSquare, Search, Upload, ArrowRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
+import { Badge } from "@/components/ui/badge";
 
 const features = [
   {
@@ -34,20 +35,25 @@ const features = [
 export default function Home() {
   return (
     <div className="flex flex-col items-center">
-      <section className="w-full py-20 md:py-32 bg-cover bg-center" style={{ backgroundImage: "url('https://placehold.co/1600x900.png')" }} data-ai-hint="forest background">
-        <div className="container mx-auto px-4 md:px-6 text-center text-white bg-black bg-opacity-50 p-10 rounded-xl">
+      <section className="w-full py-20 md:py-32 bg-cover bg-center relative" style={{ backgroundImage: "url('https://placehold.co/1600x900.png')" }} data-ai-hint="forest microscope">
+        <div className="absolute inset-0 bg-black/50"></div>
+        <div className="container mx-auto px-4 md:px-6 text-center text-white relative z-10 flex flex-col items-center">
+          <Badge variant="secondary" className="mb-4 bg-white/20 text-white border-none">For Researchers & Citizen Scientists</Badge>
           <h1 className="text-4xl md:text-6xl font-bold tracking-tight">
-            Symbiosis: The Future of Collaborative Ecology
+            Collaborative Science<br />Reimagined
           </h1>
-          <p className="mt-4 max-w-3xl mx-auto text-lg md:text-xl text-primary-foreground/90">
-            A decentralized platform for citizen scientists and researchers to share, discover, and collaborate on ecological data.
+          <p className="mt-4 max-w-2xl mx-auto text-lg md:text-xl text-primary-foreground/90">
+            Unite researchers and citizen scientists on one platform. Share discoveries, collaborate on papers, and build the future of botanical and mycological research.
           </p>
-          <div className="mt-8 flex flex-wrap justify-center gap-4">
+          <div className="mt-8 flex flex-wrap justify-center items-center gap-4">
             <Button asChild size="lg" className="bg-primary hover:bg-primary/90 text-primary-foreground">
-              <Link href="/search">Explore Data</Link>
+              <Link href="/upload">
+                Start Collaborating
+                <ArrowRight className="ml-2 h-4 w-4" />
+              </Link>
             </Button>
-            <Button asChild size="lg" variant="secondary">
-              <Link href="/upload">Contribute</Link>
+            <Button asChild size="lg" variant="outline" className="bg-transparent text-white border-white hover:bg-white hover:text-black">
+              <Link href="#">Learn More</Link>
             </Button>
           </div>
         </div>

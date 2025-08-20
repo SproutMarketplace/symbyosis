@@ -9,11 +9,9 @@ import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
 import { cn } from '@/lib/utils';
 
 const navLinks = [
-  { href: '/', label: 'Home' },
-  { href: '/search', label: 'Search' },
-  { href: '/upload', label: 'Upload' },
-  { href: '/forums', label: 'Forums' },
-  { href: '/review', label: 'Review' },
+  { href: '#features', label: 'Features' },
+  { href: '/forums', label: 'Community' },
+  { href: '/review', label: 'Documentation' },
 ];
 
 export function Header() {
@@ -42,8 +40,16 @@ export function Header() {
         <Link href="/" aria-label="Home">
           <Logo />
         </Link>
-        <div className="hidden md:flex items-center space-x-4">
+        <div className="hidden md:flex items-center space-x-6">
           <NavLinks />
+          <div className="flex items-center gap-2">
+            <Button variant="ghost" asChild>
+                <Link href="#">Sign In</Link>
+            </Button>
+            <Button asChild>
+                <Link href="/upload">Get Started</Link>
+            </Button>
+          </div>
         </div>
         <div className="md:hidden">
           <Sheet>
@@ -72,6 +78,14 @@ export function Header() {
                     </Link>
                   ))}
                 </nav>
+                <div className="flex flex-col space-y-2 pt-4 border-t">
+                    <Button variant="ghost" asChild>
+                        <Link href="#">Sign In</Link>
+                    </Button>
+                    <Button asChild>
+                        <Link href="/upload">Get Started</Link>
+                    </Button>
+                </div>
               </div>
             </SheetContent>
           </Sheet>
