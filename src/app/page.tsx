@@ -2,6 +2,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { CheckCircle, Upload, MessageSquare, BookOpen, Database, PencilLine, Users, FileText, Beaker } from "lucide-react";
 import Link from "next/link";
+import Image from "next/image";
 
 const features = [
   {
@@ -74,13 +75,20 @@ const features = [
 export default function Home() {
   return (
     <div className="flex flex-col items-center bg-background text-foreground">
-      <section className="w-full py-20 md:py-32 bg-background relative">
-        <div className="absolute inset-0 bg-gradient-to-b from-blue-100 to-transparent -z-10"></div>
-        <div className="container mx-auto px-4 md:px-6 text-center flex flex-col items-center">
-          <h1 className="text-4xl md:text-6xl font-bold tracking-tight text-foreground">
+      <section className="w-full py-20 md:py-32 relative text-white">
+        <Image
+          src="/landing.jpeg"
+          alt="Hero background"
+          fill
+          className="object-cover"
+          priority
+        />
+        <div className="absolute inset-0 bg-black/60" />
+        <div className="container mx-auto px-4 md:px-6 text-center flex flex-col items-center relative">
+          <h1 className="text-4xl md:text-6xl font-bold tracking-tight">
             A New Era of Scientific Collaboration
           </h1>
-          <p className="mt-4 max-w-3xl mx-auto text-lg md:text-xl text-muted-foreground">
+          <p className="mt-4 max-w-3xl mx-auto text-lg md:text-xl text-white/80">
             Connect with a global community of researchers and citizen scientists on Symbiosis, the open platform for groundbreaking discoveries in botany and mycology.
           </p>
           <div className="mt-8 flex flex-wrap justify-center items-center gap-4">
@@ -89,7 +97,7 @@ export default function Home() {
                 Join Waitlist
               </Link>
             </Button>
-            <Button asChild size="lg" variant="outline" className="border-border hover:bg-accent hover:text-accent-foreground">
+            <Button asChild size="lg" variant="outline" className="border-white text-white hover:bg-white/20 hover:text-white">
               <Link href="#features">Learn More</Link>
             </Button>
           </div>
