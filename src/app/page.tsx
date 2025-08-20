@@ -116,7 +116,7 @@ export default function Home() {
             {features.map((feature) => (
               <Card key={feature.title} className="flex flex-col text-left hover:shadow-xl transition-shadow duration-300 rounded-xl border bg-card">
                 <CardHeader className="flex flex-col items-start gap-4">
-                  <div className="bg-accent p-3 rounded-lg">
+                  <div className="bg-primary/10 p-3 rounded-lg">
                     {feature.icon}
                   </div>
                   <CardTitle className="text-xl">{feature.title}</CardTitle>
