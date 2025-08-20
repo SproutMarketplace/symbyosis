@@ -38,9 +38,11 @@ export function Header() {
   return (
     <header className="sticky top-0 z-50 w-full border-b bg-background">
       <div className="container flex h-16 items-center justify-between">
-        <Link href="/" aria-label="Home">
-          <Logo />
-        </Link>
+        <div className="flex items-center">
+          <Link href="/" aria-label="Home">
+            <Logo />
+          </Link>
+        </div>
         <div className="hidden md:flex items-center space-x-6">
           <NavLinks />
           <div className="flex items-center gap-2">
