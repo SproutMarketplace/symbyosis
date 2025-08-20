@@ -1,7 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
-import { CheckCircle, Upload, MessageSquare, BookOpen, Database, FileText, Search, ArrowRight, PencilLine, Users, File, Beaker } from "lucide-react";
-import Image from "next/image";
+import { CheckCircle, Upload, MessageSquare, BookOpen, Database, PencilLine, Users, FileText, Beaker } from "lucide-react";
 import Link from "next/link";
 
 const features = [
@@ -60,7 +59,7 @@ const features = [
     ]
   },
   {
-    icon: <Search className="w-6 h-6 text-primary" />,
+    icon: <Database className="w-6 h-6 text-primary" />,
     title: "Advanced Search",
     description: "Powerful search engine across all research data and publications.",
     href: "/search",
@@ -76,7 +75,7 @@ export default function Home() {
   return (
     <div className="flex flex-col items-center bg-background text-foreground">
       <section className="w-full py-20 md:py-32 bg-background relative">
-        <div className="absolute inset-0 bg-gradient-to-b from-teal-500/10 to-transparent -z-10"></div>
+        <div className="absolute inset-0 bg-gradient-to-b from-blue-100 to-transparent -z-10"></div>
         <div className="container mx-auto px-4 md:px-6 text-center flex flex-col items-center">
           <h1 className="text-4xl md:text-6xl font-bold tracking-tight text-foreground">
             A New Era of Scientific Collaboration
@@ -109,7 +108,7 @@ export default function Home() {
             {features.map((feature) => (
               <Card key={feature.title} className="flex flex-col text-left hover:shadow-xl transition-shadow duration-300 rounded-xl border bg-card">
                 <CardHeader className="flex flex-col items-start gap-4">
-                  <div className="bg-primary/10 p-3 rounded-lg">
+                  <div className="bg-accent p-3 rounded-lg">
                     {feature.icon}
                   </div>
                   <CardTitle className="text-xl">{feature.title}</CardTitle>
@@ -131,10 +130,10 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="w-full py-16 md:py-24 bg-gradient-to-b from-teal-600 to-teal-800 text-white">
+      <section className="w-full py-16 md:py-24 bg-primary text-primary-foreground">
         <div className="container mx-auto px-4 md:px-6 text-center flex flex-col items-center">
             <h2 className="text-3xl md:text-4xl font-bold tracking-tight">Ready to Transform Your Research?</h2>
-            <p className="mt-4 max-w-2xl mx-auto text-lg text-teal-100">
+            <p className="mt-4 max-w-2xl mx-auto text-lg text-primary-foreground/80">
                 Join thousands of researchers and citizen scientists already collaborating on groundbreaking discoveries.
             </p>
             <div className="mt-8 flex flex-wrap justify-center items-center gap-x-8 gap-y-4 text-lg">
@@ -152,7 +151,7 @@ export default function Home() {
                 </div>
             </div>
             <div className="mt-8">
-                <Button size="lg" variant="secondary" className="bg-white/90 text-teal-800 hover:bg-white">
+                <Button size="lg" variant="secondary" className="bg-primary-foreground text-primary hover:bg-primary-foreground/90">
                     Important: Backend features require Firebase connection
                 </Button>
             </div>
