@@ -1,12 +1,13 @@
-import { Microscope } from 'lucide-react';
+import Image from 'next/image';
 
 export function Logo() {
   return (
-    <div className="flex items-center gap-2">
-      <Microscope className="h-6 w-6 text-primary" />
-      <span className="text-xl font-bold tracking-tight text-foreground">
-        Symbiosis
-      </span>
-    </div>
+    <Image
+      src="/logo.png"
+      alt="Symbiosis Logo"
+      width={140}
+      height={32}
+      priority
+    />
   );
 }
