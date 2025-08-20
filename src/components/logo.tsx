@@ -5,8 +5,8 @@ export function Logo() {
     <Image
       src="/logo.png"
       alt="Symbiosis Logo"
-      width={140}
-      height={32}
+      width={120}
+      height={28}
       priority
     />
   );
