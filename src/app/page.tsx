@@ -97,7 +97,7 @@ export default function Home() {
                 Join Waitlist
               </Link>
             </Button>
-            <Button asChild size="lg" variant="outline" className="border-white text-white hover:bg-white/20 hover:text-white">
+            <Button asChild size="lg" variant="secondary" className="bg-white/10 hover:bg-white/20 text-white">
               <Link href="#features">Learn More</Link>
             </Button>
           </div>
